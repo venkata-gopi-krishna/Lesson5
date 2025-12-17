@@ -1,0 +1,25 @@
+name: variables and secret example
+
+env:
+  WF_VAR: "WorkFlow level variable"
+
+on:
+  push:
+
+jobs:
+  test_variables:
+    env:
+      JOB_VAR: "job level varible"
+    name: job to test variables
+    runs-on: ubuntu-latest
+    steps:
+      - name: test variables
+        id: stepVar
+        env:
+          STEP_VAR: "step level variable"
+        run: |
+          echo ${{ github.actor }}
+          echo $GITHUB_JOB
+          echo $WF_VAR
+          echo $JOB_VAR
+          echo $STEP_VAR
